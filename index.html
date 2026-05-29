@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grand Café de Waegh — In het hart van Dokkum · Rijksmonument</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #1A2B4A;
+      --navy-dark: #0F1A2E;
+      --navy-mid: #253660;
+      --gold: #C4921A;
+      --gold-light: #D8AB3A;
+      --sand: #E8D8B0;
+      --cream: #F7F3EB;
+      --off-white: #FDFAF4;
+      --text: #1A1A2E;
+      --text-mid: #3A3A5A;
+    }
+
+    body { font-family: 'Inter', sans-serif; background: var(--off-white); color: var(--text); }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(15, 26, 46, 0.95); backdrop-filter: blur(10px);
+      padding: 0 5%; height: 70px;
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid rgba(196,146,26,0.12);
+    }
+    .nav-brand {
+      display: flex; flex-direction: column;
+    }
+    .nav-brand-main { font-family: 'Cinzel', serif; font-size: 1.1rem; color: var(--gold-light); letter-spacing: 0.1em; line-height: 1; }
+    .nav-brand-sub { font-size: 0.6rem; color: rgba(232,216,176,0.5); letter-spacing: 0.2em; text-transform: uppercase; margin-top: 2px; }
+    .nav-links { display: flex; gap: 2.5rem; }
+    .nav-links a {
+      color: rgba(232,216,176,0.7); font-size: 0.78rem; text-decoration: none;
+      letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold-light); }
+    .nav-cta {
+      background: var(--gold); color: white;
+      padding: 0.5rem 1.4rem; text-decoration: none;
+      font-size: 0.75rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--gold-light); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(170deg, var(--navy-dark) 0%, var(--navy) 50%, var(--navy-mid) 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 8rem 5% 5rem;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 50% 40%, rgba(196,146,26,0.06) 0%, transparent 60%);
+    }
+    .hero-seal {
+      width: 80px; height: 80px; border-radius: 50%;
+      border: 2px solid rgba(196,146,26,0.3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem; margin: 0 auto 2rem;
+      background: rgba(196,146,26,0.08);
+    }
+    .hero-place {
+      font-size: 0.75rem; color: var(--gold); letter-spacing: 0.2em; text-transform: uppercase;
+      margin-bottom: 1.2rem; font-family: 'Cinzel', serif;
+    }
+    .hero h1 {
+      font-family: 'Cinzel', serif; font-weight: 400;
+      font-size: clamp(2.5rem, 7vw, 5rem);
+      color: var(--cream); line-height: 1.1; margin-bottom: 0.5rem;
+      letter-spacing: 0.08em;
+    }
+    .hero-divider {
+      display: flex; align-items: center; gap: 1rem; margin: 1rem 0 1.5rem; justify-content: center;
+    }
+    .hero-divider-line { width: 50px; height: 1px; background: rgba(196,146,26,0.35); }
+    .hero-divider-diamond { color: var(--gold); font-size: 0.6rem; }
+    .hero p {
+      max-width: 520px; color: rgba(232,216,176,0.65);
+      line-height: 1.9; margin-bottom: 2.5rem; font-size: 0.92rem; font-weight: 300;
+    }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+    .btn-navy-gold {
+      background: var(--gold); color: var(--navy-dark);
+      padding: 0.9rem 2.6rem; text-decoration: none; font-weight: 500;
+      font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase;
+      transition: background 0.2s;
+    }
+    .btn-navy-gold:hover { background: var(--gold-light); }
+    .btn-navy-outline {
+      border: 1px solid rgba(232,216,176,0.35); color: var(--sand);
+      padding: 0.9rem 2.6rem; text-decoration: none; font-weight: 500;
+      font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase;
+      transition: border-color 0.2s;
+    }
+    .btn-navy-outline:hover { border-color: var(--sand); }
+
+    /* MONUMENT BADGE */
+    .monument-bar {
+      background: var(--gold); padding: 1rem 5%;
+      display: flex; align-items: center; justify-content: center; gap: 1rem;
+    }
+    .monument-bar p { font-family: 'EB Garamond', serif; font-size: 1.05rem; color: var(--navy-dark); font-style: italic; }
+
+    /* ABOUT */
+    .about { padding: 7rem 5%; background: var(--off-white); }
+    .about-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center;
+    }
+    .about-text .eyebrow {
+      display: inline-flex; align-items: center; gap: 1rem;
+      color: var(--gold); font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+      margin-bottom: 1.2rem; font-family: 'Cinzel', serif;
+    }
+    .about-text h2 {
+      font-family: 'Cinzel', serif; font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      color: var(--navy); line-height: 1.25; margin-bottom: 1.4rem; font-weight: 400;
+    }
+    .about-text p { color: var(--text-mid); line-height: 1.9; margin-bottom: 1rem; font-size: 0.9rem; font-weight: 300; }
+    .about-text .quote {
+      border-left: 3px solid var(--gold); padding-left: 1.4rem; margin: 1.8rem 0;
+      font-family: 'EB Garamond', serif; font-style: italic; font-size: 1.15rem;
+      color: var(--navy); line-height: 1.6;
+    }
+    .about-visual {
+      background: linear-gradient(150deg, var(--navy) 0%, var(--navy-mid) 100%);
+      border-radius: 2px; min-height: 460px;
+      display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+      padding: 2.5rem; position: relative;
+    }
+    .about-visual-year {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      font-family: 'Cinzel', serif; font-size: 6rem; font-weight: 600;
+      color: rgba(196,146,26,0.08); white-space: nowrap;
+    }
+    .about-visual-plate {
+      width: 100%; background: rgba(196,146,26,0.12);
+      border: 1px solid rgba(196,146,26,0.2); padding: 1.2rem 1.5rem;
+      text-align: center;
+    }
+    .about-visual-plate p { color: var(--sand); font-family: 'EB Garamond', serif; font-style: italic; }
+
+    /* AANBOD */
+    .aanbod { background: var(--navy); padding: 6rem 5%; }
+    .section-c { text-align: center; margin-bottom: 3.5rem; }
+    .section-c .eyebrow { display: inline-block; color: var(--gold); font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 0.8rem; font-family: 'Cinzel', serif; }
+    .section-c h2 { font-family: 'Cinzel', serif; font-size: clamp(2rem, 4vw, 2.8rem); color: var(--cream); font-weight: 400; }
+    .aanbod-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1px; max-width: 1100px; margin: 0 auto;
+      background: rgba(196,146,26,0.08);
+    }
+    .aanbod-card {
+      background: rgba(15, 26, 46, 0.95); padding: 2.5rem 2rem;
+      transition: background 0.2s;
+    }
+    .aanbod-card:hover { background: rgba(37, 54, 96, 0.7); }
+    .aanbod-icon { font-size: 2rem; margin-bottom: 1rem; }
+    .aanbod-card h3 { font-family: 'Cinzel', serif; color: var(--gold-light); font-size: 1.1rem; margin-bottom: 0.5rem; font-weight: 400; }
+    .aanbod-card p { color: rgba(232,216,176,0.6); font-size: 0.88rem; line-height: 1.7; font-weight: 300; }
+
+    /* FRISIAN */
+    .frisian { background: var(--cream); padding: 5rem 5%; }
+    .frisian .section-c .eyebrow { color: var(--gold); }
+    .frisian .section-c h2 { color: var(--navy); }
+    .frisian-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem; max-width: 1000px; margin: 0 auto;
+    }
+    .frisian-card {
+      background: white; border: 1px solid rgba(196,146,26,0.2); padding: 2rem;
+      border-radius: 2px; transition: border-color 0.2s;
+    }
+    .frisian-card:hover { border-color: var(--gold); }
+    .frisian-card .num { font-family: 'Cinzel', serif; font-size: 2rem; color: rgba(196,146,26,0.25); }
+    .frisian-card h4 { font-family: 'EB Garamond', serif; color: var(--navy); font-size: 1.1rem; margin-bottom: 0.4rem; }
+    .frisian-card p { font-size: 0.85rem; color: var(--text-mid); line-height: 1.6; }
+
+    /* CONTACT */
+    .contact { background: var(--navy-dark); padding: 5rem 5%; }
+    .contact .section-c .eyebrow { color: var(--gold); }
+    .contact .section-c h2 { color: var(--cream); }
+    .contact-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem; max-width: 900px; margin: 0 auto; text-align: center;
+    }
+    .contact-card { padding: 1.8rem; }
+    .contact-card h4 { color: var(--gold); font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.8rem; font-family: 'Cinzel', serif; }
+    .contact-card p { color: rgba(232,216,176,0.8); line-height: 1.8; font-size: 0.9rem; }
+    .contact-card a { color: var(--gold-light); text-decoration: none; }
+
+    /* FOOTER */
+    footer {
+      background: #080F1A; padding: 2rem 5%;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+      border-top: 1px solid rgba(196,146,26,0.08);
+    }
+    .footer-brand { font-family: 'Cinzel', serif; color: var(--gold); font-size: 1rem; letter-spacing: 0.1em; }
+    footer p { color: rgba(232,216,176,0.25); font-size: 0.75rem; }
+
+    @media (max-width: 768px) {
+      .about-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .about-visual { min-height: 280px; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">
+    <span class="nav-brand-main">De Waegh</span>
+    <span class="nav-brand-sub">Grand Café · Dokkum</span>
+  </div>
+  <div class="nav-links">
+    <a href="#aanbod">Aanbod</a>
+    <a href="#over">Over ons</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="#contact" class="nav-cta">Reserveer</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-seal">⚖️</div>
+  <div class="hero-place">Groot Breedstraat 1 · Dokkum · Friesland</div>
+  <h1>Grand Café<br>De Waegh</h1>
+  <div class="hero-divider">
+    <div class="hero-divider-line"></div>
+    <span class="hero-divider-diamond">◆</span>
+    <div class="hero-divider-line"></div>
+  </div>
+  <p>In een beschermd rijksmonument in het hart van Dokkum — de oudste stad van Friesland. Koffie, lunch, diner, borrel of high tea: hier is altijd ruimte voor echt genieten.</p>
+  <div class="hero-btns">
+    <a href="#aanbod" class="btn-navy-gold">Ontdek het aanbod</a>
+    <a href="#contact" class="btn-navy-outline">Reserveer een tafel</a>
+  </div>
+</section>
+
+<div class="monument-bar">
+  <p>🏛️ Gevestigd in een beschermd Rijksmonument — Grote Breedstraat 1, Dokkum</p>
+</div>
+
+<section id="over" class="about">
+  <div class="about-inner">
+    <div class="about-text">
+      <span class="eyebrow">Het Verhaal</span>
+      <h2>Dokkum's mooiste pand<br>als thuis voor eten & drinken</h2>
+      <p>De Waegh staat al eeuwen in het centrum van Dokkum — vanouds de plek waar kooplui wogen, handelden en elkaar ontmoetten. Vandaag de dag is het monument een bruisend grand café geworden, maar het karakter bleef.</p>
+      <blockquote>"De sfeer van eeuwen, het comfort van nu — samen aan tafel in het hart van Friesland."</blockquote>
+      <p>Of je nu 's ochtends inloopt voor een eerste espresso, 's middags samenkomt voor een uitgebreide lunch, of 's avonds aanschuift voor een diner met kaasplank — De Waegh verwelkomt je vanaf dinsdagochtend tot de avond.</p>
+      <p>Vergeet de stress van het reserveren — bij de Waegh loop je gewoon binnen. En als je toch wil reserveren voor een grotere groep of high tea, kan dat ook altijd.</p>
+    </div>
+    <div class="about-visual">
+      <div class="about-visual-year">1600s</div>
+      <div class="about-visual-plate">
+        <p>Van historische waagschaal tot het gezelligste grand café van de Elfstedensteden</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="aanbod" class="aanbod">
+  <div class="section-c">
+    <span class="eyebrow">Wat wij bieden</span>
+    <h2>Van ochtend tot avond</h2>
+  </div>
+  <div class="aanbod-grid">
+    <div class="aanbod-card">
+      <div class="aanbod-icon">☕</div>
+      <h3>Koffie & Gebak</h3>
+      <p>Verse espresso, cappuccino en huisgemaakte taarten — de perfecte pauze in het centrum van Dokkum.</p>
+    </div>
+    <div class="aanbod-card">
+      <div class="aanbod-icon">🥗</div>
+      <h3>Lunch</h3>
+      <p>Verse soepen, tosti's, maaltijdsalades en lichte lunchgerechten — gereed vanaf 10:00 uur.</p>
+    </div>
+    <div class="aanbod-card">
+      <div class="aanbod-icon">🍷</div>
+      <h3>Borrel & Hapjes</h3>
+      <p>Na een dagje Dokkum even bijkomen met een glas wijn, bittergarnituur of een kaasplank. Verdient een terras bij mooi weer.</p>
+    </div>
+    <div class="aanbod-card">
+      <div class="aanbod-icon">🍽️</div>
+      <h3>Diner</h3>
+      <p>Vanaf 17:00 staan de kaars en het gedekte tafeltje klaar. Klassieke gerechten, eerlijke producten, vriendelijke bediening.</p>
+    </div>
+    <div class="aanbod-card">
+      <div class="aanbod-icon">🫖</div>
+      <h3>High Tea</h3>
+      <p>Een luxe high tea voor twee of meer — op afspraak geserveerd in de monumentale zaal. Ideaal voor verjaardagen.</p>
+    </div>
+    <div class="aanbod-card">
+      <div class="aanbod-icon">🎉</div>
+      <h3>Groepen & Events</h3>
+      <p>Vergaderingen, verjaardagen, jubilca — De Waegh heeft de ruimte en de sfeer om elk evenement bijzonder te maken.</p>
+    </div>
+  </div>
+</section>
+
+<section class="frisian">
+  <div class="section-c">
+    <span class="eyebrow">Dokkum</span>
+    <h2>De oudste stad van Friesland</h2>
+    <p style="max-width:520px; margin:1rem auto 3rem; color:var(--text-mid); font-size:0.9rem; line-height:1.9;">Dokkum is meer dan een bestemming — het is een belevenis. Ruim 1000 jaar geschiedenis in muren, grachten en verhalen.</p>
+  </div>
+  <div class="frisian-grid">
+    <div class="frisian-card">
+      <div class="num">01</div>
+      <h4>Historisch Centrum</h4>
+      <p>Middeleeuwse wallen, schilderachtige grachten en karakteristieke Friese architectuur — allemaal op loopafstand.</p>
+    </div>
+    <div class="frisian-card">
+      <div class="num">02</div>
+      <h4>Elfstedenstad</h4>
+      <p>Dokkum is één van de elf steden van de befaamde tocht. Een naam die weerklank vindt in heel Nederland.</p>
+    </div>
+    <div class="frisian-card">
+      <div class="num">03</div>
+      <h4>Rijksmonumenten</h4>
+      <p>Meerdere prachtige rijksmonumenten — waaronder het pand van De Waegh zelf aan de Grote Breedstraat.</p>
+    </div>
+    <div class="frisian-card">
+      <div class="num">04</div>
+      <h4>Dagje Dokkum</h4>
+      <p>Winkelen, wandelen langs de gracht, musea bezoeken — en tussendoor aanschuiven bij De Waegh.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="section-c">
+    <span class="eyebrow">Bezoek ons</span>
+    <h2>Reserveer of kom gewoon binnen</h2>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-card">
+      <h4>📍 Adres</h4>
+      <p>Grote Breedstraat 1<br>9101 KH Dokkum<br>Friesland</p>
+    </div>
+    <div class="contact-card">
+      <h4>📞 Bellen</h4>
+      <p><a href="tel:0519220452">0519 – 220 452</a></p>
+    </div>
+    <div class="contact-card">
+      <h4>✉️ E-mail</h4>
+      <p><a href="mailto:info@dewaeghdokkum.nl">info@dewaeghdokkum.nl</a></p>
+    </div>
+    <div class="contact-card">
+      <h4>🕐 Open</h4>
+      <p>Di – Za: 10:00 – sluitingstijd<br>Zo & Ma: 11:30 – ...</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand">Grand Café De Waegh</div>
+  <p>Grote Breedstraat 1 · 9101 KH Dokkum · Rijksmonument</p>
+  <p style="color:rgba(196,146,26,0.25); font-size:0.7rem;">Conceptsite door BrightSite.nl</p>
+</footer>
+
+</body>
+</html>
